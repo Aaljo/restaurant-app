@@ -1,21 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kitchen</title>
-<link rel="stylesheet" href="style.css">
+<title>Delivery Panel</title>
+<script src="/socket.io/socket.io.js"></script>
+
+<style>
+body{
+  background:#070b1a;
+  color:white;
+  font-family:Arial,Helvetica,sans-serif;
+  padding:20px;
+}
+h1{
+  text-align:center;
+  margin-bottom:20px;
+}
+.section{
+  margin-bottom:40px;
+}
+.card{
+  background:#0f1733;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+  box-shadow:0 0 15px rgba(0,0,0,.6);
+}
+.items{
+  margin:8px 0;
+}
+button{
+  background:#ffd000;
+  border:none;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{
+  opacity:.85;
+}
+.past{
+  opacity:.6;
+}
+</style>
 </head>
+
 <body>
 
-<h1>👨‍🍳 Kitchen</h1>
+<h1>🚚 Delivery</h1>
 
-<h2>📦 Stock</h2>
-<div id="kitchenMenu"></div>
+<div class="section">
+  <h2>Ready Orders</h2>
+  <div id="ready"></div>
+</div>
 
-<h2>🔥 Orders</h2>
-<div id="queue"></div>
+<div class="section">
+  <h2>Past Orders</h2>
+  <div id="past"></div>
+</div>
 
-<script src="/socket.io/socket.io.js"></script>
-<script src="script.js"></script>
+<script>
+const socket = io();
+
+const readyDiv = document.getElementById("ready");
+const pastDiv = document.getElementById("past");
+
+socket.on("sync", data => {
+
+  readyDiv.innerHTML = "";
+  pastDiv.innerHTML = "";
+
+  data.activeOrders
+    .filter(o => o.status === "ready")
+    .forEach(order => {
+
+      const div = document.createElement("div");
+      div.className = "card";
+
+      div.innerHTML = `
+        <b>${order.customer}</b> — ₹${order.total}
+        <div class="items">
+          ${order.items.map(i => `${i.name} × ${i.qty}`).join("<br>")}
+        </div>
+        <button onclick="deliver(${order.id})">Delivered</button>
+      `;
+
+      readyDiv.appendChild(div);
+    });
+
+  data.pastOrders.forEach(order => {
+    const div = document.createElement("div");
+    div.className = "card past";
+
+    div.innerHTML = `
+      <b>${order.customer}</b> — ₹${order.total}<br>
+      ${order.items.map(i => `${i.name} × ${i.qty}`).join("<br>")}
+    `;
+
+    pastDiv.appendChild(div);
+  });
+
+});
+
+function deliver(id){
+  socket.emit("delivered", id);
+}
+</script>
+
 </body>
 </html>
