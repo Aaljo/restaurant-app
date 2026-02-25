@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🧾 Order Panel</h1>
+
+<input id="name" placeholder="Customer Name">
+
+<h2>🍽 Menu</h2>
+<div id="menu" class="menu"></div>
+
+<h2>➕ Add New Item</h2>
+<input id="newItemName" placeholder="Item Name">
+<input id="newItemPrice" type="number" placeholder="Price">
+<button onclick="addNewItem()">Add Item</button>
+
+<h2>🛒 Current Order</h2>
+<ul id="cart"></ul>
+<h3>Total ₹<span id="total">0</span></h3>
+<button onclick="sendOrder()">Send to Kitchen</button>
+
+<h2>⏳ Queue</h2>
+<div id="queue"></div>
+
+<h2>✅ Ready</h2>
+<div id="ready"></div>
+
+<h2>📜 Past Orders</h2>
+<div id="history"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

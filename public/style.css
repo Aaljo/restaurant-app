@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg,#020617,#0f172a);
+  color: #f8fafc;
+  padding: 20px;
+  margin: 0;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+h2 {
+  margin-top: 25px;
+  color: #facc15;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 6px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.menu button {
+  background: linear-gradient(145deg,#fde047,#facc15);
+  color: #020617;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,.4);
+  transition: all .2s ease;
+}
+
+.menu button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.5);
+}
+
+.order {
+  background: #020617;
+  border: 1px solid #1e293b;
+  padding: 14px;
+  border-radius: 16px;
+  margin: 12px 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,.45);
+}
+
+.order strong {
+  font-size: 1.05rem;
+  color: #fde047;
+}
+
+button {
+  background: #22c55e;
+  color: #020617;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin: 6px 6px 0 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  margin: 12px 0;
+  font-size: 1rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #020617;
+  border: 1px solid #1e293b;
+  margin: 6px 0;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+li button {
+  background: #facc15;
+  color: #020617;
+  padding: 4px 8px;
+  margin-left: 5px;
+}
+
+#menu, #kitchenMenu {
+  margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+  .menu {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+/* 📱 Mobile responsiveness without changing design */
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .order {
+    font-size: 0.95rem;
+  }
+
+  button {
+    padding: 12px;
+  }
+
+  input {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .menu {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  button {
+    font-size: 0.9rem;
+  }
+}

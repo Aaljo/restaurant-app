@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clickable Food Order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🍽 Cafe Order System</h1>
+
+<input id="customer" placeholder="Customer Name">
+
+<h2>📋 Click Items</h2>
+
+<div class="menu">
+
+<button onclick="addItem('French Fries',50)">French Fries ₹50</button>
+<button onclick="addItem('Chicken Strips',100)">Chicken Strips ₹100</button>
+<button onclick="addItem('Chicken Nuggets',60)">Chicken Nuggets ₹60</button>
+<button onclick="addItem('Chicken Popcorn',60)">Chicken Popcorn ₹60</button>
+<button onclick="addItem('Pani Puri',50)">Pani Puri ₹50</button>
+<button onclick="addItem('Twixter',85)">Twixter ₹85</button>
+<button onclick="addItem('Twixter',85)">Twixter Box ₹130</button>
+<button onclick="addItem('Twixter',85)">Loaded Fries ₹100</button>
+
+<button onclick="addItem('Rose Milk',40)">Rose Milk ₹40</button>
+<button onclick="addItem('Juice',45)">Juice ₹45</button>
+<button onclick="addItem('Mojito',50)">Mojito ₹50</button>
+<button onclick="addItem('Hot Chocolate',65)">Hot Chocolate ₹65</button>
+
+</div>
+
+<h2>🧾 Current Order</h2>
+<ul id="cart"></ul>
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<button class="send" onclick="sendOrder()">Send to Kitchen</button>
+
+<h2>🔥 Live Kitchen Orders</h2>
+<div id="orders"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
